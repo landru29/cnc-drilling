@@ -168,6 +168,10 @@ func buildPath(input []Linker) []Path {
 			if value, ok := elt.(*Path); ok {
 				path = append(path, value)
 			}
+
+			if value, ok := elt.(*Spline); ok {
+				path = append(path, value)
+			}
 		}
 
 		output = append(output, path)

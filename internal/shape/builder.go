@@ -48,6 +48,10 @@ func PathsFromDXF(entities ...dxfConfigurator) []Path {
 		output = append(output, NewPathFromLightPolyline(fmt.Sprintf("#%d / Layer %s", len(output), dxfPoly.Layer().Name()), dxfPoly))
 	}
 
+	for _, dxfSpline := range dxfFile.spline {
+		output = append(output, NewSplineFromArc(fmt.Sprintf("#%d / layer %s", len(output), dxfSpline.Layer().Name()), dxfSpline))
+	}
+
 	return buildPath(output)
 }
 

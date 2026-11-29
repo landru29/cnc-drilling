@@ -73,6 +73,19 @@
             ]
         },
         {
+            "name": "Engrave spline",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/cmd",
+            "args": [
+                "path",
+                "-d", "10.0",
+                "--deep-z-per-try", "3",
+                "../testdata/spline.dxf"
+            ]
+        },
+        {
             "name": "Engrave 2 blocs",
             "type": "go",
             "request": "launch",

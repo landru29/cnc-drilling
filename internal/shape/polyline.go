@@ -29,7 +29,7 @@ func NewPathFromPolyline(name string, polyline *entity.Polyline) *Path {
 					Y: center[1],
 				},
 				Radius:    ray,
-				Clockwise: vertex.Buldge > 0,
+				Clockwise: vertex.Bulge > 0,
 			}
 
 			currentVertex = vertex

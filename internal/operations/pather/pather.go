@@ -39,6 +39,7 @@ func Process(in io.Reader, out io.Writer, config configuration.Config) error {
 	lightPolylines := []*entity.LwPolyline{}
 	polylines := []*entity.Polyline{}
 	circles := []*entity.Circle{}
+	splines := []*entity.Spline{}
 
 	var shapeBox *geometry.Box
 
@@ -61,6 +62,10 @@ func Process(in io.Reader, out io.Writer, config configuration.Config) error {
 
 		if circle, ok := geometryElement.(*entity.Circle); ok {
 			circles = append(circles, circle)
+		}
+
+		if spline, ok := geometryElement.(*entity.Spline); ok {
+			splines = append(splines, spline)
 		}
 
 		data := shape.NewLinker("", geometryElement)
@@ -90,6 +95,7 @@ func Process(in io.Reader, out io.Writer, config configuration.Config) error {
 			shape.WithDXFLwPolyline(lightPolylines...),
 			shape.WithDXFPolyline(polylines...),
 			shape.WithDXFCircle(circles...),
+			shape.WithDXFSpline(splines...),
 		) {
 			code, err := gcode.Marshal(
 				state,

@@ -11,6 +11,7 @@ type dxf struct {
 	lines      []*entity.Line
 	polyline   []*entity.Polyline
 	lwPolyline []*entity.LwPolyline
+	spline     []*entity.Spline
 }
 
 type dxfConfigurator func(*dxf)
@@ -54,5 +55,12 @@ func WithDXFPolyline(data ...*entity.Polyline) dxfConfigurator {
 func WithDXFLwPolyline(data ...*entity.LwPolyline) dxfConfigurator {
 	return func(d *dxf) {
 		d.lwPolyline = append(d.lwPolyline, data...)
+	}
+}
+
+// WithDXFSpline is a configuration point.
+func WithDXFSpline(data ...*entity.Spline) dxfConfigurator {
+	return func(d *dxf) {
+		d.spline = append(d.spline, data...)
 	}
 }
