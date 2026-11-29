@@ -70,10 +70,13 @@ func mainCommand() (*cobra.Command, error) {
 
 	output.AddCommand(
 		drillCommand(&files, &config),
-		engraveCommand(&files, &config),
+		pathCommand(&files, &config),
 		infoCommand(&files, &config),
 		configFileCommand(&config),
 		surfaceCommand(&config),
+		cutOutCommand(&config),
+		boxCommand(&config),
+		edgeCommand(&config),
 	)
 
 	return output, nil

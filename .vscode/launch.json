@@ -38,7 +38,7 @@
             "args": [
                 "drill",
                 "-d", "10.0",
-                "--deep-per-try", "3",
+                "--deep-z-per-try", "3",
                 // "-f", "320",
                 "-o", "@100,100",
                 "../testdata/point01.dxf"
@@ -51,9 +51,9 @@
             "mode": "auto",
             "program": "${workspaceFolder}/cmd",
             "args": [
-                "engrave",
+                "path",
                 "-d", "10.0",
-                "--deep-per-try", "3",
+                "--deep-z-per-try", "3",
                 "-o", "@-10,-10",
                 "--layer", "decoupe1",
                 "../testdata/baloon.dxf"
@@ -66,10 +66,23 @@
             "mode": "auto",
             "program": "${workspaceFolder}/cmd",
             "args": [
-                "engrave",
+                "path",
                 "-d", "10.0",
-                "--deep-per-try", "3",
+                "--deep-z-per-try", "3",
                 "../testdata/rectangle.dxf"
+            ]
+        },
+        {
+            "name": "Engrave spline",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/cmd",
+            "args": [
+                "path",
+                "-d", "10.0",
+                "--deep-z-per-try", "3",
+                "../testdata/spline.dxf"
             ]
         },
         {
@@ -79,9 +92,9 @@
             "mode": "auto",
             "program": "${workspaceFolder}/cmd",
             "args": [
-                "engrave",
+                "path",
                 "-d", "10.0",
-                "--deep-per-try", "5",
+                "--deep-z-per-try", "5",
                 "../testdata/point01.dxf"
             ]
         },
@@ -92,7 +105,7 @@
             "mode": "auto",
             "program": "${workspaceFolder}/cmd",
             "args": [
-                "engrave",
+                "path",
                 "../testdata/polyline.dxf"
             ]
         },
@@ -103,11 +116,10 @@
             "mode": "auto",
             "program": "${workspaceFolder}/cmd",
             "args": [
-                "engrave",
+                "path",
                 "../testdata/arc.dxf"
             ]
         },
-
         {
             "name": "Surface",
             "type": "go",
@@ -116,11 +128,58 @@
             "program": "${workspaceFolder}/cmd",
             "args": [
                 "surface",
-                "-a", "[(0,0),(200, 223)]",
-                "-d", "5.0",
-                "--deep-per-try", "1",
+                "-a", "[(0,0),(155, 25)]",
+                "-d", "1.0",
+                "-s", "2",
+                "--deep-z-per-try", "1",
                 "-m", "spiral-from-center",
+                "-f", "300"
             ]
         },
+        {
+            "name": "CutOut",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/cmd",
+            "args": [
+                "cutout",
+                "-b", "[(0,0),(155, 25)]",
+                "-d", "3.0",
+                "-s", "0.5",
+                "-f", "1000"
+            ]
+        },
+        {
+            "name": "Box",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/cmd",
+            "args": [
+                "box",
+                "--method", "spiral-from-center",
+                "-b", "[(0,0),(150, 100)]",
+                "-s", "2",
+                "-d", "3.0",
+                "-e", "10",
+                "-f", "300",
+                "--deep-z-per-try", "1",
+            ]
+        },
+        {
+            "name": "Edge",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/cmd",
+            "args": [
+                "edge",
+                "-b", "[(0,0),(150, 100)]",
+                "-d", "10.0",
+                "-f", "300",
+                "--deep-z-per-try", "1",
+            ]
+        }
     ]
 }

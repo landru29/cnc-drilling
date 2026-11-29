@@ -10,7 +10,7 @@ require (
 	github.com/spf13/cobra v1.9.1
 	github.com/spf13/viper v1.20.1
 	github.com/stretchr/testify v1.10.0
-	github.com/yofu/dxf v0.0.0-20250421012503-acd811fa0dd4
+	github.com/yofu/dxf v0.0.0-20261114161146-b17aa67668c3
 	gopkg.in/yaml.v2 v2.4.0
 )
 
