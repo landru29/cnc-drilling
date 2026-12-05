@@ -105,7 +105,7 @@ func SortEntities(entities []Linker, from *geometry.CoordinatesXY, filter func(f
 
 			linkers = linkersAfter
 
-		case weightAfter > weightBefore || after == nil:
+		case (weightAfter > weightBefore || after == nil) && before != nil:
 			current = before
 
 			weight := start.Weight(current)
@@ -118,7 +118,7 @@ func SortEntities(entities []Linker, from *geometry.CoordinatesXY, filter func(f
 
 			linkers = linkersBefore
 
-		case weightAfter <= weightBefore || before == nil:
+		case (weightAfter <= weightBefore || before == nil) && after != nil:
 			current = after
 
 			weight := end.Weight(current)
