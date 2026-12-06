@@ -19,6 +19,7 @@ type counters struct {
 	polylines      int
 	lightpolylines int
 	vertices       int
+	splines        int
 }
 
 // Process is the information reader process.
@@ -75,6 +76,8 @@ func Process(in io.Reader, out io.Writer, config configuration.Config) error {
 				entityCounter.polylines++
 			case *entity.LwPolyline:
 				entityCounter.lightpolylines++
+			case *entity.Spline:
+				entityCounter.splines++
 			}
 
 			data := shape.NewLinker(fmt.Sprintf("#%d", idx), dxfEntity)
@@ -126,6 +129,12 @@ func Process(in io.Reader, out io.Writer, config configuration.Config) error {
 
 		if entityCounter.lightpolylines != 0 {
 			if _, err := fmt.Fprintf(out, "\t\tLight polylines: %d\n", entityCounter.lightpolylines); err != nil {
+				return err
+			}
+		}
+
+		if entityCounter.splines != 0 {
+			if _, err := fmt.Fprintf(out, "\t\tSplines: %d\n", entityCounter.splines); err != nil {
 				return err
 			}
 		}

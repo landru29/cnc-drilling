@@ -33,6 +33,7 @@ func pathCommand(files *[]string, config *configuration.Config) *cobra.Command {
 				if err := pather.Process(
 					fileDesc, cmd.OutOrStdout(),
 					*config,
+					cmd.ErrOrStderr(),
 				); err != nil {
 					return err
 				}

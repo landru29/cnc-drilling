@@ -14,7 +14,7 @@ import (
 )
 
 // Process is the engraving process.
-func Process(in io.Reader, out io.Writer, config configuration.Config) error {
+func Process(in io.Reader, out io.Writer, config configuration.Config, display io.Writer) error {
 	drawing, err := dxf.FromReader(in)
 	if err != nil {
 		return err
@@ -86,6 +86,8 @@ func Process(in io.Reader, out io.Writer, config configuration.Config) error {
 	}
 
 	tryDeeps := config.TryDeepsZ()
+	var box *geometry.Box
+	count := 0
 
 	for deepIndex, deep := range tryDeeps {
 
@@ -97,6 +99,14 @@ func Process(in io.Reader, out io.Writer, config configuration.Config) error {
 			shape.WithDXFCircle(circles...),
 			shape.WithDXFSpline(splines...),
 		) {
+			if box == nil {
+				box = new(path.Box())
+			} else {
+				box = new(box.Merge(path.Box()))
+			}
+
+			count++
+
 			code, err := gcode.Marshal(
 				state,
 				path,
@@ -123,6 +133,10 @@ func Process(in io.Reader, out io.Writer, config configuration.Config) error {
 	}
 
 	if _, err := fmt.Fprintf(out, "%s\n%s\n", config.AfterScript, state.String()); err != nil {
+		return err
+	}
+
+	if _, err := fmt.Fprintf(display, ";Bounding box: %s\n;Total paths: %d\n", box, count); err != nil {
 		return err
 	}
 

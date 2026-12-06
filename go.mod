@@ -1,6 +1,6 @@
 module github.com/landru29/cnc-drilling
 
-go 1.23.3
+go 1.26.4
 
 replace github.com/yofu/dxf v0.0.0-20250421012503-acd811fa0dd4 => github.com/landru29/dxf v0.0.0-20250608160344-6f82534ca893
 
